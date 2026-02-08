@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="th">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Car Rental Showroom</title>
+    <link rel="stylesheet" href="style.css">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Prompt:wght@300;400&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+    <nav>
+        <a href="#" class="logo">Makky Car Rental</a>
+        <ul class="nav-links">
+            <li><a href="#">หน้าหลัก</a></li>
+            <li><a href="#collection">คอลเลกชัน</a></li>
+            <li><button class="btn-contact-nav" onclick="openContactModal()">ติดต่อเรา</button></li>
+        </ul>
+    </nav>
+
+    <header class="hero">
+        <div class="hero-content">
+            <h1>บริการรถเช่าเชียงใหม่</h1>
+            <p>By Makky Car Rental</p>
+        </div>
+    </header>
+
+    <h2 class="section-title" id="collection">Our Collection</h2>
+
+    <section class="car-grid">
+        <!-- คันที่ 1 -->
+        <div class="car-card">
+            <img src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=800&q=80"
+                alt="Porsche 911">
+            <div class="car-info">
+                <h3>911 Carrera S</h3>
+                <p>ไอคอนแห่งความเร็วที่ผสมผสานดีไซน์อมตะเข้ากับเทคโนโลยีล่าสุด</p>
+                <span class="price-tag">฿ 12,500,000</span>
+                <button class="btn-detail" onclick="openCarDetail(0)">ดูรายละเอียด</button>
+            </div>
+        </div>
+
+        <!-- คันที่ 2 -->
+        <div class="car-card">
+            <img src="https://images.unsplash.com/photo-1555215695-3004980ad54e?auto=format&fit=crop&w=800&q=80"
+                alt="BMW M8">
+            <div class="car-info">
+                <h3>M8 Competition</h3>
+                <p>ที่สุดแห่งขุมพลังและหรูหราจากเยอรมัน มอบประสบการณ์ขับขี่ที่เร้าใจ</p>
+                <span class="price-tag">฿ 10,800,000</span>
+                <button class="btn-detail" onclick="openCarDetail(1)">ดูรายละเอียด</button>
+            </div>
+        </div>
+
+        <!-- คันที่ 3 -->
+        <div class="car-card">
+            <img src="https://images.unsplash.com/photo-1614164185128-e4ec99c436d7?auto=format&fit=crop&w=800&q=80"
+                alt="Range Rover">
+            <div class="car-info">
+                <h3>Range Rover Autobiography</h3>
+                <p>เอสยูวีที่หรูหราที่สุด พร้อมพาคุณไปทุกที่ด้วยความนุ่มนวลระดับ First Class</p>
+                <span class="price-tag">฿ 9,200,000</span>
+                <button class="btn-detail" onclick="openCarDetail(2)">ดูรายละเอียด</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- หน้าต่างรายละเอียดรถ (Dynamic Modal) -->
+    <div id="carDetailModal" class="modal-overlay">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeModal('carDetailModal')">&times;</span>
+            <div class="modal-body">
+                <div class="modal-img-container">
+                    <img id="modalCarImg" src="" alt="Car Image">
+                </div>
+                <div class="modal-details">
+                    <h2 id="modalCarTitle">Car Name</h2>
+                    <p id="modalCarDesc" style="color: #aaa; margin-bottom: 20px;">Description goes here...</p>
+                    <div class="spec-grid">
+                        <div class="spec-item"><span class="spec-label">เครื่องยนต์</span><span class="spec-value"
+                                id="specEngine">-</span></div>
+                        <div class="spec-item"><span class="spec-label">แรงม้า</span><span class="spec-value"
+                                id="specHp">-</span></div>
+                        <div class="spec-item"><span class="spec-label">0-100 กม./ชม.</span><span class="spec-value"
+                                id="specAcceleration">-</span></div>
+                        <div class="spec-item"><span class="spec-label">ประเภทเชื้อเพลิง</span><span class="spec-value"
+                                id="specFuel">-</span></div>
+                    </div>
+                    <div style="margin-top: 30px;">
+                        <span class="spec-label">ราคาประมาณการ</span>
+                        <h3 id="modalPrice" style="color: var(--primary-gold); font-size: 2rem;">฿ 0</h3>
+                    </div>
+                    <button class="btn-detail" style="margin-top: 30px; background: var(--primary-gold); color: #000;"
+                        onclick="openContactModal()">สนใจสอบถาม/นัดหมาย</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- หน้าต่างติดต่อเรา -->
+    <div id="contactModal" class="modal-overlay">
+        <div class="modal-content" style="max-width: 400px; padding: 40px;">
+            <span class="close-modal" onclick="closeModal('contactModal')">&times;</span>
+            <h2 style="color: var(--primary-gold); font-family: 'Playfair Display', serif; text-align: center;">Contact
+                Us</h2>
+            <p style="text-align: center; color: #888; margin-top: 10px;">เลือกช่องทางที่คุณสะดวก</p>
+            <div class="contact-options">
+                <a href="https://www.facebook.com/profile.php?id=61582625396318" class="contact-link fb-link">Facebook</a>
+                <a href="https://line.me/ti/p/AOskrtRu1u" class="contact-link line-link">Line</a>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
